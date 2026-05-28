@@ -1,0 +1,245 @@
+.today-tab {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Hero Card */
+.hero-card {
+  border-radius: 20px;
+  border: 2px solid;
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.hero-label {
+  font-family: 'Lora', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-date {
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: -4px;
+}
+
+.hero-mesechta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.hero-mesechta-en {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.hero-mesechta-he {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hero-daf-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.hero-daf-en {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+
+.hero-daf-he {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-open-daf {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-open-daf:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.btn-check {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid;
+  border-radius: 12px;
+  background: transparent;
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-check.checked {
+  color: #3a9a5a;
+}
+
+.btn-check:active {
+  transform: scale(0.97);
+}
+
+/* Progress */
+.progress-row {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'Lora', serif;
+}
+
+/* List */
+.list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list-title {
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.list-item.current {
+  border-width: 1px 1px 1px 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.list-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.list-amud-num {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 28px;
+}
+
+.list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.list-mesechta {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.list-daf {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.list-date-small {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.list-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #3a9a5a;
+  font-weight: 700;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.list-check.checked {
+  background: rgba(120,200,140,0.25);
+  border-color: rgba(80,170,100,0.5);
+}

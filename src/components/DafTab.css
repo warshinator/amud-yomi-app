@@ -1,0 +1,319 @@
+.daf-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.daf-topbar {
+  padding: 16px 16px 12px;
+  border-bottom: 2px solid;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.daf-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.daf-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.7);
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.daf-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.daf-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.daf-mesechta {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.daf-mesechta-he {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.daf-num-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.daf-num-en {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.daf-num-he {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Toggle */
+.view-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.6);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.toggle-btn.active {
+  color: white;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+}
+
+/* Done btn */
+.daf-done-btn {
+  padding: 9px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: transparent;
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-muted);
+}
+
+.daf-done-btn.checked {
+  background: rgba(120,200,140,0.2);
+  border-color: rgba(80,170,100,0.5);
+  color: #3a9a5a;
+}
+
+/* Content area */
+.daf-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Tzura */
+.tzura-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px 24px;
+}
+
+.tzura-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.tzura-source {
+  font-size: 10px;
+}
+
+.tzura-loading, .tzura-error, .text-loading, .text-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.tzura-error {
+  font-size: 15px;
+}
+
+.tzura-error-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tzura-link {
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border);
+  border-top: 3px solid;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.tzura-iframe {
+  width: 100%;
+  height: calc(100vh - 260px);
+  min-height: 500px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  background: #f5f5f5;
+}
+
+.tzura-fallback-row {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 4px;
+}
+
+/* Mesivta text */
+.text-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.mesivta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+}
+
+.gemara-he {
+  font-size: 18px;
+  line-height: 1.8;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.rashi-block {
+  margin: 4px 0 4px 12px;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 8px;
+  border-right: 3px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rashi-label {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  direction: rtl;
+}
+
+.rashi-he {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a3f2e;
+}
+
+.gemara-en {
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 4px 0;
+}
+
+.block-divider {
+  height: 1px;
+  background: var(--border);
+  margin-top: 8px;
+  opacity: 0.5;
+}
+
+.sefaria-credit {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 16px 0 8px;
+}
+
+.sefaria-credit a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.text-error a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tzura-source-link {
+  font-size: 11px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tzura-open-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-family: 'Lora', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: opacity 0.2s;
+}
+
+.tzura-open-btn:active {
+  opacity: 0.8;
+}

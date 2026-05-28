@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --border: #e8e2d8;
+  --text: #2c2416;
+  --text-muted: #8a7d6a;
+  --check-green: rgba(120, 200, 140, 0.45);
+  --check-green-border: rgba(80, 170, 100, 0.6);
+  --nav-height: 72px;
+  --radius: 16px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Lora', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--bg);
+}
+
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: var(--nav-height);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: var(--nav-height);
+  display: flex;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.2s;
+  color: var(--text-muted);
+}
+
+.nav-btn.active {
+  color: var(--text);
+}
+
+.nav-icon {
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.nav-btn.active .nav-icon {
+  transform: scale(1.15);
+}
+
+.nav-label {
+  font-family: 'Lora', serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Hebrew text global */
+.hebrew {
+  font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Shared card style */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── Ghost press / tap feedback ─────────────────────────────────────── */
+/* Applied to any tappable element with .tappable class */
+.tappable {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tappable:active {
+  transform: scale(0.955);
+  opacity: 0.82;
+}
+
+/* Ripple overlay for buttons */
+.tappable::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.tappable:active::after {
+  opacity: 1;
+}
+
+/* Nav buttons get a pill highlight */
+.nav-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, color 0.2s;
+  user-select: none;
+}
+
+.nav-btn:active {
+  transform: scale(0.9);
+}
+
+/* List items */
+.list-item {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.2s, box-shadow 0.2s;
+}
+
+.list-item:active {
+  transform: scale(0.975);
+}
+
+/* Calendar cells */
+.cal-cell {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cal-cell:active {
+  transform: scale(0.88) !important;
+  opacity: 0.85;
+}
+
+/* Check buttons */
+.list-check, .cell-check-btn, .btn-check, .daf-done-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, background 0.2s, border-color 0.2s;
+}
+
+.list-check:active, .cell-check-btn:active, .btn-check:active, .daf-done-btn:active {
+  transform: scale(0.88);
+}
+
+/* Primary action buttons */
+.btn-open-daf, .tzura-open-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn-open-daf:active, .tzura-open-btn:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* Toggle buttons */
+.toggle-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.toggle-btn:active {
+  transform: scale(0.94);
+}
+
+/* Nav arrows */
+.daf-nav-btn, .month-arrow {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.daf-nav-btn:active, .month-arrow:active {
+  transform: scale(0.88);
+  opacity: 0.7;
+}
